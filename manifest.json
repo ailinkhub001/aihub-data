@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-12T15:55:36Z",
+  "revision": "2026-12-12T15:55:36Z",
+  "app": {
+    "name": "aihub",
+    "version": "0.5.21",
+    "channel": "stable",
+    "critical": false,
+    "published_at": "2026-12-12T15:55:36Z",
+    "notes": "# 发布说明\n\n> macOS 用户须知：安装包未经 Apple 开发者签名，首次打开若提示「已损坏，无法打开」，请在终端执行一次 `xattr -cr /Applications/AIHub.app`。通过应用内更新安装的包已自动清除该标记；覆盖安装新版本后会重新带上，每个版本需手动执行一次。\n>\n> Windows 用户须知：Microsoft Defender 可能将 AIHub 误报为 Win32/Bearfoos.A!ml——这是针对未签名新程序的机器学习启发式误报（AIHub 需自动安装各类 AI 软件官方脚本，易被判定为侵入行为，软件本身无任何有害行为），遇到时请在「Windows 安全中心 → 保护历史记录」中还原并信任即可正常使用；后续接入代码签名证书后将不再报毒。\n\n---\n\n## 0.5.21+38 智能选模与终端启动体验更新\n\n### ✨ 新功能\n\n- 一键应用新增「顶级 / 旗舰 / 均衡 / 快速」四档智能选模：按固定优先级自动挑选合适模型，也可随时手动改写。各 AI 软件切换供应商时优先选用自家模型，工具行直接显示实际将得到的模型。\n- 应用绑定后，工具实际支持的模型列表一并写入：所绑模型作为默认值，其余可在工具内自由切换。模型列表上限调整为每个软件 100 个。\n- 支持 CLI + 图形界面双形态软件（如 Magpie）在卡片上直接「打开」，优先启动检测到的桌面版。\n\n### 🔧 稳定性与修复\n\n- 通过「Antigravity CLI」终端预设启动时自动注册中转站模型并选择默认模型，不再被带去 Google 登录、也看不到中转站模型的问题已修复。\n- 修复 Windows 输入法接管后主键区单键持续失效的问题。\n- 修复 oh-my-pi 模型思考档位配置与回读错误导致的模型列表加载失败，重新应用即可自动修复旧配置。\n- 修复 macOS 上 zip 覆盖安装后应用被嵌套进旧目录的问题；Qoder 桌面版（macOS）改用直链下载。\n"
+  },
+  "artifacts": [
+    {
+      "path": "catalog/ai_apps.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/ai_apps.json",
+      "sha256": "a5410970033423c92faa9bb6a04fa5b3269bd8ea6f606cdf5956d7c085a1760c",
+      "size": 260837,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/ai_apps_en.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/ai_apps_en.json",
+      "sha256": "264351d82d93f1ba9aef1873b1f85d5a6b57e98c7f30f7390626b2b7b332bcbf",
+      "size": 15723,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/alias_map.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/alias_map.json",
+      "sha256": "64df2434ed434843fa9ce2b6b86268da4dea1f1d2ab1204d09f59297fa0493f3",
+      "size": 3222,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/env_check.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/env_check.json",
+      "sha256": "22bf3854c2b471952189ec73bee5bc01eeb6f9ea304bb043b7edfedb3299b7e4",
+      "size": 58995,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/env_check_en.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/env_check_en.json",
+      "sha256": "f460e74459f18afb5b1c57ef91d1e673e865ba6fd808af4246c973f1b80f197a",
+      "size": 3074,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/networks.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/networks.json",
+      "sha256": "2c9bbed0676d358e2f2b0558c04abaf8f41ed2e2af2f4ebf8fd86f34c0f4435a",
+      "size": 12215,
+      "kind": "catalog"
+    },
+    {
+      "path": "aihub-0.5.21-macos-arm64.dmg",
+      "url": "https://github.com/ailinkhub001/aihub-data/releases/download/v0.5.21/aihub-0.5.21-macos-arm64.dmg",
+      "sha256": "dc5ce931df36a7ce2b2acdf47e7a457ac7de702ca06361dbac39d164ba7a0e2c",
+      "size": 23342178,
+      "kind": "installer",
+      "os": "macos",
+      "arch": "arm64"
+    },
+    {
+      "path": "aihub-0.5.21-macos-x64.dmg",
+      "url": "https://github.com/ailinkhub001/aihub-data/releases/download/v0.5.21/aihub-0.5.21-macos-x64.dmg",
+      "sha256": "fbc287423cc05a019fdb47b8ff7b0c43602aa2024494eb404e572341cbd3fdd1",
+      "size": 26015742,
+      "kind": "installer",
+      "os": "macos",
+      "arch": "x64"
+    },
+    {
+      "path": "aihub-0.5.21-windows-x64-setup.exe",
+      "url": "https://github.com/ailinkhub001/aihub-data/releases/download/v0.5.21/aihub-0.5.21-windows-x64-setup.exe",
+      "sha256": "6942d69ec4eb5c13a9fd2ddc1b16000fbd91a1679e332aeb436728fcb469f31e",
+      "size": 20648576,
+      "kind": "installer",
+      "os": "windows",
+      "arch": "x64"
+    }
+  ],
+  "signature": {
+    "algo": "ed25519",
+    "sig": "M+K4RHRRIrDQW/wtIhLlXujDmCDlgly/3yL8QhOu2us7JQ1GwlM3RxNgObpmEczs3HUd+5F7b2cKKIt4xshHBg==",
+    "key_id": "f62358ad"
+  }
+}
