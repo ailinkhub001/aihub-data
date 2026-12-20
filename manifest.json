@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-20T17:12:53Z",
+  "revision": "2026-12-20T17:12:53Z",
+  "app": {
+    "name": "aihub",
+    "version": "0.6.1",
+    "channel": "stable",
+    "critical": false,
+    "published_at": "2026-12-20T17:12:53Z",
+    "notes": "# 发布说明\n\n> macOS 用户须知：安装包未经 Apple 开发者签名，首次打开若提示「已损坏，无法打开」，请在终端执行一次 `xattr -cr /Applications/AIHub.app`。通过应用内更新安装的包已自动清除该标记；覆盖安装新版本后会重新带上，每个版本需手动执行一次。\n>\n> Windows 用户须知：Microsoft Defender 可能将 AIHub 误报为 Win32/Bearfoos.A!ml——这是针对未签名新程序的机器学习启发式误报（AIHub 需自动安装各类 AI 软件官方脚本，易被判定为侵入行为，软件本身无任何有害行为），遇到时请在「Windows 安全中心 → 保护历史记录」中还原并信任即可正常使用；后续接入代码签名证书后将不再报毒。\n\n---\n\n## 0.6.1+40 扩展管理体系完整落地与稳定性修复\n\n### ✨ 新功能\n\n- 新增「扩展」管理：统一管理 MCP、Skills、原生插件与开源项目。MCP 支持 14 个客户端的配置投影、多方案安装与切换回滚、加密保管凭据；Skills 支持从仓库、本机目录、ZIP、Git 仓库安装，按仓库分组并分发到各 Agent，支持更新检查、冲突对比与单步回滚；安装前自动执行本地安全静态检查，命中风险会提示原因。\n- 技能安装统一为一个窗口：来源里有多少技能一目了然，勾选后在弹窗内看下载进度；本机目录会递归找出其中所有技能。安装到客户端遇到同名冲突时打开版本对比，可一键以库版本或某个 Agent 的版本为准统一收口（真实逐行差异），其余版本进备份。\n- 设置 → 网络新增 GitHub Token 配置：填写后 GitHub 仓库探查与下载走认证请求，减少限流失败；界面会显示当前 Token 的来源（自定义或环境变量），可随时清除。\n- 终端搜索（Ctrl+Shift+F）改为每张终端卡片独立搜索框：查询词、正则/大小写开关与匹配位置按卡片隔离，互不干扰。\n- 账号页新增「忘记密码？」与「充值」入口；创建密钥改为四种固定预设（站点自动分组等），每种一把、永不过期，同名创建会提示已存在。\n\n### 🔧 稳定性与修复\n\n- 删除库技能、回滚技能、从客户端移除未纳管技能都不再直接丢弃文件，一律移入备份目录：在库里做过的修改不会随删除丢失，手滑误删也能找回。\n- 修复技能同名与接管的多处问题：同名技能不再重复入库、导入后留下的客户端一定会标黄点可点开处理、其他工具交付的副本标记不再误报差异、应用内置的 MCP 服务只读保护不会被覆盖。\n- 修复 Windows 网页卡「清理本页缓存和登录状态」无效：现在按本站清理 Cookie 与存储，不误清 OAuth 页面和其他卡片的登录状态。\n- 修复 Windows 环境变量异常导致的一系列问题：环境快照改为覆盖旧值（非 PATH 变量不再停留在启动时的旧值）、不再把 PowerShell 7 的模块路径传给 5.1 子进程、过滤会导致终端起不来的非法键名；PowerShell 提示符的错误码恢复正常显示。\n- MCP 写入更准：DeepSeek Harness 等客户端改按其原生格式写入（此前通用格式写进去客户端读不到）；添加对话框可一键「全部」选中所有已安装的 Agent，不再逐个点选；下载的扩展目录若比内置的旧，不会再把新构建的目录换回旧版。\n- 技能库扫描与仓库探查提速：目录变化用元数据印章判断跳过重复哈希，探查结果落盘缓存，下次打开秒显；仓库归属认领与来源分组更准，技能不再落错组、隐藏目录里的条目不再被误装。\n- 修复只安装 ChatGPT 桌面端时 Codex 被误判「未安装」；环境检测中 Python 排在 pip 之前，一键安装不再先撞上「pip 随其他组件附带」。\n- 修复 DeepSeek Harness 配置写入失败：其原生配置中列表与所属键写在同一列是合法写法，现可正常解析并更新；配置解析出错时报错也不再重复绕两层，一眼能看出是哪个文件、哪一步的问题。\n- MCP 市场与库的衔接更顺：从市场添加时若预览已过期，会自动换成最新条目再添加；从客户端导入 MCP 时能认出库里已有的服务并标明「已添加」，不再重复导入；库内列表直接复用市场图标，同一个服务在市场和库里长相一致。\n- 技能备份清理更准：只有每个技能最新的一份真实目录备份会被保留豁免（删除技能时靠它把原件放回原处），链接形式的备份、更早已被取代的备份一并纳入滚动清理，备份目录不再越积越多。\n"
+  },
+  "artifacts": [
+    {
+      "path": "catalog/ai_apps.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/ai_apps.json",
+      "sha256": "ae3d62d5f8a9d7d729bcfb281578ce90f654b972467de353d9504e4070866a73",
+      "size": 260690,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/ai_apps_en.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/ai_apps_en.json",
+      "sha256": "8a75d5b43d47e6d1862a0d55e0fc06e00a16b60978ab531978b20cf894c27ad9",
+      "size": 15723,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/alias_map.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/alias_map.json",
+      "sha256": "64df2434ed434843fa9ce2b6b86268da4dea1f1d2ab1204d09f59297fa0493f3",
+      "size": 3222,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/env_check.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/env_check.json",
+      "sha256": "2fa701ae141f137a50f06713cf2664a72403bf652a3dfa5b86390287b3491ae7",
+      "size": 58982,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/env_check_en.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/env_check_en.json",
+      "sha256": "f460e74459f18afb5b1c57ef91d1e673e865ba6fd808af4246c973f1b80f197a",
+      "size": 3074,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/networks.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/networks.json",
+      "sha256": "2c9bbed0676d358e2f2b0558c04abaf8f41ed2e2af2f4ebf8fd86f34c0f4435a",
+      "size": 12215,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/mcp_catalog.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/mcp_catalog.json",
+      "sha256": "b4b724a26af4e51afe4e58626f7bac9892cd3aa8764ae546311d2a408f171062",
+      "size": 610668,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/skill_catalog.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/skill_catalog.json",
+      "sha256": "968b71eaa31951b16f6b9add7ab46def361ef884dd3e307f5948032772644e7b",
+      "size": 182810,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/github_catalog.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/github_catalog.json",
+      "sha256": "3f3189c294c988256b31979c05f6ac900411032e81e421b1a5eface4c2c72c30",
+      "size": 3265,
+      "kind": "catalog"
+    },
+    {
+      "path": "aihub-0.6.1-windows-x64-setup.exe",
+      "url": "https://github.com/ailinkhub001/aihub-data/releases/download/v0.6.1/aihub-0.6.1-windows-x64-setup.exe",
+      "sha256": "60f4754b890bb8db7feb4cc0d2c3ad4e3b8a697db142f4cee5cca90e7fdbc4c0",
+      "size": 22254632,
+      "kind": "installer",
+      "os": "windows",
+      "arch": "x64"
+    }
+  ],
+  "signature": {
+    "algo": "ed25519",
+    "sig": "nWzCbNDLUFKC0yW+8HrKfkYMnsW0dj7CoO8vKowQxPtsDj+ojJ0VdXgCrA3eXUVvzJK3AiuhlEzu8DJ01DLSBA==",
+    "key_id": "f62358ad"
+  }
+}

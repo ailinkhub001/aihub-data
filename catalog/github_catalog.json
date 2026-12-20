@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "extensions": {
+    "github-n8n": {
+      "id": "github-n8n",
+      "name": "n8n",
+      "description": "可自托管的可视化工作流自动化平台，内置大量 AI Agent 与模型节点。",
+      "kind": "github",
+      "source": "https://github.com/n8n-io/n8n",
+      "homepage": "https://n8n.io"
+    },
+    "github-autogpt": {
+      "id": "github-autogpt",
+      "name": "AutoGPT",
+      "description": "知名开源自主智能体框架，让大模型自主拆解并执行复杂任务。",
+      "kind": "github",
+      "source": "https://github.com/Significant-Gravitas/AutoGPT",
+      "homepage": "https://agpt.co"
+    },
+    "github-firecrawl": {
+      "id": "github-firecrawl",
+      "name": "Firecrawl",
+      "description": "把网页抓取、爬取与结构化转换为 LLM 友好数据的 API 服务。",
+      "kind": "github",
+      "source": "https://github.com/firecrawl/firecrawl",
+      "homepage": "https://www.firecrawl.dev"
+    },
+    "github-ollama": {
+      "id": "github-ollama",
+      "name": "Ollama",
+      "description": "一键在本地运行大模型的运行时，提供简洁 CLI、本地 API 与模型库。",
+      "kind": "github",
+      "source": "https://github.com/ollama/ollama",
+      "homepage": "https://ollama.com",
+      "recommended": true
+    },
+    "github-transformers": {
+      "id": "github-transformers",
+      "name": "Transformers",
+      "description": "Hugging Face 出品的最主流模型库，加载与推理数千个预训练模型。",
+      "kind": "github",
+      "source": "https://github.com/huggingface/transformers",
+      "homepage": "https://huggingface.co"
+    },
+    "github-dify": {
+      "id": "github-dify",
+      "name": "Dify",
+      "description": "开源 LLM 应用开发平台，可视化编排 Agent、RAG 与工作流。",
+      "kind": "github",
+      "source": "https://github.com/langgenius/dify",
+      "homepage": "https://dify.ai",
+      "recommended": true
+    },
+    "github-open-webui": {
+      "id": "github-open-webui",
+      "name": "Open WebUI",
+      "description": "功能丰富的自托管大模型 Web 界面，支持 Ollama 与 OpenAI 兼容 API。",
+      "kind": "github",
+      "source": "https://github.com/open-webui/open-webui",
+      "homepage": "https://openwebui.com"
+    },
+    "github-langchain": {
+      "id": "github-langchain",
+      "name": "LangChain",
+      "description": "构建 LLM 应用与 Agent 的流行开发框架，覆盖检索、工具与记忆等组件。",
+      "kind": "github",
+      "source": "https://github.com/langchain-ai/langchain",
+      "homepage": "https://www.langchain.com"
+    },
+    "github-spec-kit": {
+      "id": "github-spec-kit",
+      "name": "Spec Kit",
+      "description": "GitHub 官方的规格驱动开发（SDD）工具包，让 AI 编码代理按规格实现。",
+      "kind": "github",
+      "source": "https://github.com/github/spec-kit"
+    },
+    "github-comfyui": {
+      "id": "github-comfyui",
+      "name": "ComfyUI",
+      "description": "节点式生成模型工作台，以图形化流程驱动 Stable Diffusion 等图像生成。",
+      "kind": "github",
+      "source": "https://github.com/Comfy-Org/ComfyUI",
+      "homepage": "https://www.comfy.org"
+    }
+  }
+}

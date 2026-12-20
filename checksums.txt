@@ -1,0 +1,1 @@
+60f4754b890bb8db7feb4cc0d2c3ad4e3b8a697db142f4cee5cca90e7fdbc4c0  aihub-0.6.1-windows-x64-setup.exe
