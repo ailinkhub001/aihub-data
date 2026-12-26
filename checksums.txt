@@ -1,0 +1,3 @@
+35dc4a724d889290dfe908493e218c878dd03254b898db38381aebf5cb8d54c0  aihub-0.6.1-macos-arm64.dmg
+84db307ee9255e1fec1476fa733c44e231739a21fc1a020f95c11c149e4d3760  aihub-0.6.1-macos-x64.dmg
+60f4754b890bb8db7feb4cc0d2c3ad4e3b8a697db142f4cee5cca90e7fdbc4c0  aihub-0.6.1-windows-x64-setup.exe
