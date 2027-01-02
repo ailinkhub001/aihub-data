@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "generated_at": "2027-01-02T10:59:39Z",
+  "revision": "2027-01-02T10:59:39Z",
+  "app": {
+    "name": "aihub",
+    "version": "0.6.5",
+    "channel": "stable",
+    "critical": false,
+    "published_at": "2027-01-02T10:59:39Z",
+    "notes": "# 发布说明\n\n> macOS 用户须知：安装包未经 Apple 开发者签名，首次打开若提示「已损坏，无法打开」，请在终端执行一次 `xattr -cr /Applications/AIHub.app`。通过应用内更新安装的包已自动清除该标记；覆盖安装新版本后会重新带上，每个版本需手动执行一次。\n>\n> Windows 用户须知：Microsoft Defender 可能将 AIHub 误报为 Win32/Bearfoos.A!ml——这是针对未签名新程序的机器学习启发式误报（AIHub 需自动安装各类 AI 软件官方脚本，易被判定为侵入行为，软件本身无任何有害行为），遇到时请在「Windows 安全中心 → 保护历史记录」中还原并信任即可正常使用；后续接入代码签名证书后将不再报毒。\n\n---\n\n## 0.6.5+44 代理可自备，技能投递与冲突处理更省心\n\n### ✨ 新功能\n\n- GitHub 下载加速多两个备选，还能自己加代理：内置下载代理由 5 个增加到 7 个，新增两个独立运营的节点，少一点「一家限流就全慢下来」的风险；你也可以在「设置 → 网络检测」里逐行填上自己信任的代理地址（最多 20 个），保存后立即重新测速排序，下载时自动挑最快的。\n- Claude Desktop 支持多账号投递并能断点续上：装了多个 Cowork 账号时，技能会逐个账号投递并各维护自己的索引；首次投递中途断掉（例如关闭软件、索引尚未刷上）时，下次会自动核对并补好，不必从头再来。某个账号暂时不在时原有设置会保留，等它回来在下次同步时自动重试，你改过的副本也不会被悄悄覆盖。\n- 技能对比的弹窗更快打开：文件多的技能打开对比时只先算前几个文件的差异，其余文件展开时再看；安全检查结果区高度收敛、超出内容在框内滚动，不再把下面界面顶跑。\n\n### 🔧 稳定性与修复\n\n- Claude Desktop 同名技能冲突处理更准：库里与客户端同名时，会先分清这份是客户端自有的、还是你改过的 AIHub 投递副本。属于客户端自己的那份不会再被误判，只提供「保留客户端版本」；选择用库版本时会跳过这类、处理其余冲突，点一下冲突图标即可当场处理完。\n- 修正一批客户端的技能与配置目录：Antigravity 的技能目录改到它实际读取的位置；grokbuild、旧版 kimi-cli、openclaw、DeepSeek Harness、MiniMax Code 五个客户端的目录识别补齐官方习惯位置。你没改过这些目录、也没设置相关环境变量的话，使用上和以前完全一样。\n- 不再把残留的旧目录误当成软件还装着：Claude Desktop 卸载后残留的 Cowork 账号目录不会再让软件误判未卸载；该账号回来且旧副本还在时，再次启用技能会先提示同名冲突让你确认，不会直接盖掉旧文件。\n"
+  },
+  "artifacts": [
+    {
+      "path": "catalog/ai_apps.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/ai_apps.json",
+      "sha256": "7d29b35c30cf70522c9d6dcbd4fef24af801639ba3c5520daa09ea82328a023c",
+      "size": 259439,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/ai_apps_en.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/ai_apps_en.json",
+      "sha256": "bf8feabe0a4646f0a7345a54588b6e0278ab89883345431e0351d8e139048a50",
+      "size": 15631,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/alias_map.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/alias_map.json",
+      "sha256": "64df2434ed434843fa9ce2b6b86268da4dea1f1d2ab1204d09f59297fa0493f3",
+      "size": 3222,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/env_check.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/env_check.json",
+      "sha256": "6c00948d66f6b3b7a35e08ff4f0820c80d5007316e8043ae8b8c84d54186fc00",
+      "size": 58986,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/env_check_en.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/env_check_en.json",
+      "sha256": "f460e74459f18afb5b1c57ef91d1e673e865ba6fd808af4246c973f1b80f197a",
+      "size": 3074,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/networks.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/networks.json",
+      "sha256": "de4455d2d5ff5b4fc9db3a8919d74c0fafcfb401a41d6622cfa5f3c20c005e0b",
+      "size": 12422,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/mcp_catalog.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/mcp_catalog.json",
+      "sha256": "a0853b6489abd96fe8dd18a77b0b2e9c5ae184731d0c188211118d899e41be44",
+      "size": 613279,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/skill_catalog.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/skill_catalog.json",
+      "sha256": "7adcb97749dd45b70736ba83bba8fc5cf6ee15838c4880c2200df54dd882d9ad",
+      "size": 191985,
+      "kind": "catalog"
+    },
+    {
+      "path": "catalog/github_catalog.json",
+      "url": "https://raw.githubusercontent.com/ailinkhub001/aihub-data/main/catalog/github_catalog.json",
+      "sha256": "3f3189c294c988256b31979c05f6ac900411032e81e421b1a5eface4c2c72c30",
+      "size": 3265,
+      "kind": "catalog"
+    },
+    {
+      "path": "aihub-0.6.5-windows-x64-setup.exe",
+      "url": "https://github.com/ailinkhub001/aihub-data/releases/download/v0.6.5/aihub-0.6.5-windows-x64-setup.exe",
+      "sha256": "9eab13af7fc50c6b3301697bd4e510553e76685ba716d535e8099f65f3751e0b",
+      "size": 22369280,
+      "kind": "installer",
+      "os": "windows",
+      "arch": "x64"
+    }
+  ],
+  "signature": {
+    "algo": "ed25519",
+    "sig": "bvdYRxSpuhhFubvIhkKCVQuppNeu4BXIvXBdi0mtJ46y2Khus/nwcoGyyVWdR6kvCxrlpVk8TolCXPK7IDmrDw==",
+    "key_id": "f62358ad"
+  }
+}
